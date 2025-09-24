@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+    function showGallery(skill) {
+        const galleryContainer = document.getElementById('gallery-container');
+        const galleryTitle = document.getElementById('gallery-title');
+        const galleryContent = document.getElementById('gallery-content');
+
+        galleryContent.innerHTML = '';
+        galleryTitle.textContent = skill;
+
+        let images = [];
+
+        if (skill === 'Video Editing') {
+            images = [
+                'img/video1.jpg',
+                'img/video2.jpg'
+            ];
+        } else if (skill === 'Art') {
+            images = [
+                'img/art.jpg',
+                'img/art 3.jpg'
+            ];
+        } else if (skill === 'Photography') {
+            images = [
+                'img/langit.jpg',
+                'img/borobudur.jpg',
+                'img/bulan.jpg',
+                'img/bulan2.jpg'
+            ];
+        } else if (skill === 'Coding') {
+            images = [
+                'img/php.png',
+                'img/php2.png'
+               
+            ];
+        }
+
+        // Tambahkan gambar ke dalam gallery-content
+        images.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = `${skill} image`;
+            img.className = "w-full h-auto max-h-[400px] object-contain rounded";
+            galleryContent.appendChild(img);
+        });
+
+        galleryContainer.classList.remove('hidden');
+    }
+
+    function hideGallery() {
+        document.getElementById('gallery-container').classList.add('hidden');
+    }
+</script>
+
+</head>
+<body class="bg-black text-white min-h-screen">
+    <nav class="fixed w-full bg-black/80 p-4 z-50 border-b border-blue-900">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-bold text-yellow-400 font-orbitron">vyraki</div>
+            <div class="space-x-6 hidden md:flex font-orbitron">
+                 <a href="#home" class="hover:text-yellow-400">Home</a>
+                <a href="#about" class="hover:text-blue-400">About Me</a>
+                <a href="#skills" class="hover:text-yellow-400">Skills</a> 
+                <a href="#projects" class="hover:text-blue-400">Projects</a>
+                <a href="#services" class="hover:text-yellow-400">Services</a>
+                <a href="#tools" class="hover:text-blue-400">Tools</a>
+                <a href="#testimonial" class="hover:text-blue-400">Testimonials</a>
+                <a href="#contact" class="hover:text-yellow-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 -z-10">
+            <div class="absolute inset-0 bg-black/70"></div>
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c41ce29e-4866-4cbd-bf39-4734c31c9edd.png" alt="Abstract digital background with blue and gold particles" class="w-full h-full object-cover"/>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    <span class="text-yellow-400">Kira Savaira</span> <span class="text-blue-400">Editor & Photographers</span>
+                </h1>
+                <p class="text-gray-300 mb-8">Seorang penangkap cerita melalui cahaya, mengubah momen menjadi gambar, ide menjadi desain, dan data menjadi aplikasi.
+                Karena seni dan teknologi tak pernah berjalan sendiri.</p>
+            </div>
+            
+            <div class="hero-img">
+                <img src="img/akuuu.jpg" class="rounded-full border-4 border-yellow-400 w-full max-w-md"/>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-yellow-400">About Me</h2>
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-lg text-gray-300 mb-6">
+                    Hai! Saya seorang kreatif yang bersemangat dengan keahlian dalam seni digital dan tradisional, fotografi, dan pengeditan video. 
+                    Saya menggabungkan keterampilan teknis dengan visi artistik untuk menciptakan pengalaman visual yang menakjubkan.
+                </p>
+                <p class="text-lg text-gray-300 mb-6">
+                   Ketika saya tidak mendesain, Anda bisa menemukan saya mengamati bintang, planet, dan bulan dengan kamera saya. 
+                   Saya percaya teknologi dan luar angkasa harus bekerja sama untuk menceritakan kisah yang menarik.
+                </p>
+                <p class="text-lg text-gray-300 mb-6">
+                   Saya juga membuat website dengan database sederhana, melakukan copy writing, dan membuat cerita karangan seperti novel
+                   maupun cerita fiksi lainnya.
+                </p>
+                <div class="w-32 h-1 bg-gradient-to-r from-blue-500 to-yellow-400 mx-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-400">My Skills</h2>
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="card p-6 text-center cursor-pointer hover:scale-105 transition-transform" onclick="showGallery('Art')">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3">drawing from reference</h3>
+                    <p>Creating artwork while looking at photos, real-life objects, or other artworks as a guide</p>
+                </div>
+                <div class="card p-6 text-center cursor-pointer hover:scale-105 transition-transform" onclick="showGallery('Photography')">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3">Photography</h3>
+                    <p>Capturing moments and creating visual stories</p>
+                </div>
+                <div class="card p-6 text-center cursor-pointer hover:scale-105 transition-transform" onclick="showGallery('Video Editing')">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3">Video Editing</h3>
+                    <p>Creating and editing videos for various platforms</p>
+                </div>
+                <div class="card p-6 text-center cursor-pointer hover:scale-105 transition-transform" onclick="showGallery('Coding')">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3">Database Management & SQL</h3>
+                    <p>Managing and querying databases using command line tools and scripting languages</p>
+                </div>
+            </div>
+                <div id="gallery-container" class="hidden mt-8 bg-gray-900 p-6 rounded-lg border border-yellow-400">
+    <div class="flex justify-between items-center mb-4">
+        <h3 id="gallery-title" class="text-2xl font-bold text-yellow-400"></h3>
+        <button onclick="hideGallery()" class="text-white text-xl font-bold">✕</button>
+    </div>
+    <div id="gallery-content" class="grid md:grid-cols-2 gap-4">
+        <!-- Images will be inserted dynamically -->
+    </div>
+</div>
+    </section>
+
+    <section id="tools" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-yellow-400">Tools I Use</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="img/canva.png">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">Canva</h3>
+                    <p>Graphic design tool for creating visuals</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="img/Capcut-PNG-File.png">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">CapCut</h3>
+                    <p>Video editing and effects creation</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="https://www.phpmyadmin.net/static/images/logo.png" alt="phpMyAdmin logo" class="w-20 h-20 mx-auto mb-4">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">phpMyAdmin</h3>
+                    <p>MySQL database management tool</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="https://code.visualstudio.com/assets/favicon.ico" alt="VS Code logo" class="w-20 h-20 mx-auto mb-4">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">VS Code</h3>
+                    <p>Source code editor</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="img/NetBeans-Logo.wine.png">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">Apache NetBeans</h3>
+                    <p>Integrated development environment</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="img/sweethome.png">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">Sweet Home 3D</h3>
+                    <p>Interior design application</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="img/vn.png">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">VN</h3>
+                    <p>Video editing application</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="img/apexel.png">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">Apexel X28</h3>
+                    <p>Camera lens for mobile photography</p>
+                </div>
+                <div class="card p-6 text-center hover:scale-105 transition-transform">
+                    <img src="img/stella.png" alt="">
+                    <h3 class="text-xl font-bold text-blue-400 mb-3">Stellarium</h3>
+                    <p>free open source planetarium for your computer. It shows a realistic sky in 3D, just like what you see with the naked eye, binoculars or a telescope.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="projects" class="py-20 bg-black">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12 text-blue-400">My Projects</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Project 1: To-Do List Website -->
+      <div class="bg-gray-800 rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300 p-4">
+        <h3 class="text-xl font-bold mb-2 text-yellow-400">To-Do List Website</h3>
+        <p class="text-gray-300 mb-4">Website sederhana untuk mencatat tugas atau aktivitas harian.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <img src="img/input.jpg" alt="To-Do List Screenshot 1" class="w-full object-contain rounded">
+          <img src="img/output.jpg" alt="To-Do List Screenshot 2" class="w-full object-contain rounded">
+        </div>
+      </div>
+
+      <!-- Project 2: Website Biodata Siswa -->
+      <div class="bg-gray-800 rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300 p-4">
+        <h3 class="text-xl font-bold mb-2 text-yellow-400">Website Biodata Siswa</h3>
+        <p class="text-gray-300 mb-4">Website untuk menginput dan menampilkan biodata siswa.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <img src="img/bio.png" alt="Biodata Siswa Screenshot 1" class="w-full object-contain rounded">
+          <img src="img/bioinput.png" alt="Biodata Siswa Screenshot 2" class="w-full object-contain rounded">
+        </div>
+      </div>
+
+      <!-- Project 3: Pendataan Stok Barang (JFrame / Java) -->
+      <div class="bg-gray-800 rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300 p-4 md:col-span-2">
+        <h3 class="text-xl font-bold mb-2 text-yellow-400">Pendataan Stok Barang</h3>
+        <p class="text-gray-300 mb-4">Aplikasi desktop berbasis Java (JFrame) untuk mencatat dan mengelola stok barang menggunakan NetBeans.</p>
+        <img src="img/Screenshot (124).png" alt="Pendataan Stok Barang Screenshot" class="w-full object-contain rounded">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+            
+
+    <section id="services" class="py-20 bg-gradient-to-b from-black to-gray-900 text-center">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-bold mb-12 text-yellow-400">Services</h2>
+
+    <div class="grid md:grid-cols-3 sm:grid-cols-1 gap-8">
+
+      <!-- Photography -->
+      <div class="card p-6 text-center hover:scale-105 transition-transform duration-300">
+        <h3 class="text-xl font-bold text-yellow-400 mb-3">Photography</h3>
+        <p class="text-gray-300">
+          Saya menawarkan layanan fotografi untuk berbagai momen — mulai dari outdoor photoshoot, dokumentasi kegiatan, hingga fotografi produk. 
+          Setiap jepretan diambil dengan perhatian terhadap cahaya, komposisi, dan suasana, untuk menghasilkan foto yang berkesan.
+        </p>
+      </div>
+
+      <!-- Video Editing -->
+      <div class="card p-6 text-center hover:scale-105 transition-transform duration-300">
+        <h3 class="text-xl font-bold text-yellow-400 mb-3">Video Editing</h3>
+        <p class="text-gray-300">
+          Saya menyediakan layanan editing video untuk berbagai kebutuhan, mulai dari konten YouTube, Reels, TikTok, hingga dokumentasi acara. 
+          Dengan sentuhan estetika dan pemilihan transisi yang tepat, saya membantu menciptakan video yang menarik dan mudah dinikmati penonton.
+        </p>
+      </div>
+
+      <!-- Creative Writing -->
+      <div class="card p-6 text-center hover:scale-105 transition-transform duration-300">
+        <h3 class="text-xl font-bold text-yellow-400 mb-3">CopyWriting</h3>
+        <p class="text-gray-300">
+          Butuh bantuan menulis atau mengetik? Saya siap membantu membuat konten tulisan seperti artikel, caption, script video, hingga tugas sekolah/kuliah. 
+          Ketik cepat, rapi, dan sesuai brief Anda. Bisa juga untuk membuat novel, cerpen, atau naskah kreatif.
+        </p>
+      </div>
+
+      
+     <!-- Writing Service -->
+<div class="card p-6 text-center hover:scale-105 transition-transform duration-300">
+  <h3 class="text-xl font-bold text-yellow-400 mb-3">Writing Service</h3>
+  <p class="text-gray-300">
+    Saya menyediakan layanan menulis dan membuat catatan untuk berbagai kebutuhan, mulai dari materi kuliah, rapat, hingga proyek pribadi. 
+    Dengan penyusunan yang rapi dan jelas, saya membantu ide Anda tersampaikan dengan mudah dan efektif.
+  </p>
+</div>
+
+
+
+      
+    </div>
+
+    <div class="w-32 h-1 bg-gradient-to-r from-blue-500 to-yellow-400 mx-auto mt-12"></div>
+  </div>
+</section>
+
+<section id="testimonial" class="py-20 bg-gradient-to-b from-black to-gray-900 text-center">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-3xl font-bold mb-12 text-yellow-400">Testimonials</h2>
+
+    <div class="grid md:grid-cols-3 sm:grid-cols-1 gap-8">
+
+      <!-- Testimonial 1 -->
+<div class="card p-6 text-center hover:scale-105 transition-transform duration-300 bg-gray-800 rounded-lg border border-yellow-400/30">
+<img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Andi" class="w-24 h-24 mx-auto rounded-full mb-4">
+    <p class="text-gray-300 mb-4">"Kerja sama dengan Kira luar biasa! Catatan dan tulisannya selalu rapi, jelas, dan sesuai brief. Sangat membantu di tugas kuliah saya."
+  </p>
+  <h3 class="text-yellow-400 font-bold">- Andi, Mahasiswa</h3>
+</div>
+
+<!-- Testimonial 2 -->
+<div class="card p-6 text-center hover:scale-105 transition-transform duration-300 bg-gray-800 rounded-lg border border-yellow-400/30">
+<img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sari" class="w-24 h-24 mx-auto rounded-full mb-4">
+  <p class="text-gray-300 mb-4">
+    "Editing videonya sangat profesional dan kreatif. Konten saya jadi lebih menarik dan enak ditonton."
+  </p>
+  <h3 class="text-yellow-400 font-bold">- Sari, Content Creator</h3>
+</div>
+
+<!-- Testimonial 3 -->
+<div class="card p-6 text-center hover:scale-105 transition-transform duration-300 bg-gray-800 rounded-lg border border-yellow-400/30">
+<img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Budi" class="w-24 h-24 mx-auto rounded-full mb-4">
+  <p class="text-gray-300 mb-4">
+    "Fotografi Kira menangkap momen dengan sempurna. Hasil foto selalu sesuai ekspektasi dan artistik."
+  </p>
+  <h3 class="text-yellow-400 font-bold">- Budi, Klien</h3>
+</div>
+
+    </div>
+
+    <div class="w-32 h-1 bg-gradient-to-r from-blue-500 to-yellow-400 mx-auto mt-12"></div>
+  </div>
+</section>
+
+
+<section id="contact" class="py-20 bg-black">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-blue-400">Let's Work Together</h2>
+            <div class="max-w-md mx-auto bg-gray-800 p-8 rounded-lg border border-yellow-400/30">
+                <div class="mt-6 text-center">
+                    <h3 class="text-lg text-gray-300 mb-2">Contact Me On:</h3>
+                                       <div class="flex justify-center space-x-4">
+                        <a href="https://github.com/vyraki" class="text-yellow-400 hover:text-yellow-500">GitHub</a>
+                        <a href="https://www.instagram.com/kioutsuji?igsh=MWRrZTVqaWtwcW85dQ==" class="text-yellow-400 hover:text-yellow-500">Instagram</a>
+                        <a href="https://discord.com/users/yatz__" class="text-yellow-400 hover:text-yellow-500">Discord</a>
+                        <a href="mailto:arsyasavaira@gmail.com" class="text-yellow-400 hover:text-yellow-500">Email</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+

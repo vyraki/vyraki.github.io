@@ -1,0 +1,58 @@
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        :root {
+            --black: #000000;
+            --yellow: #FFD700;
+            --blue: #1E90FF;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px var(--yellow); }
+            50% { box-shadow: 0 0 20px var(--blue); }
+        }
+        
+        .hero-img {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .glow-btn {
+            animation: glow 2s infinite alternate;
+        }
+        
+        #gallery-container {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--yellow);
+            margin-top: 2rem;
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(30, 144, 255, 0.2);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.1);
+            border-color: var(--yellow);
+        }
+
+        #services, #contact {
+        text-align: center;
+        margin: 0 auto; /* Center align */
+        }
+        .bg-black .text-center {
+        text-align: center;
+        }
+    
